@@ -3,8 +3,11 @@
   "short_name": "Clinical Atlas",
   "description": "Clinical learning and patient education on schizophrenia.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#F2EBDD",
   "theme_color": "#253C35",
-  "icons": []
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
 }
