@@ -17,6 +17,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<"clinical" | "family">("clinical");
   useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => { if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => undefined); }, []);
   return <div className="min-h-screen">
     <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 md:px-10">
@@ -30,7 +31,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="hidden items-center gap-2 md:flex">
           <button aria-label="Search resources" onClick={() => window.location.href="/library"} className="rounded-full p-2 text-muted hover:bg-white"><Search size={17}/></button>
           <span className="h-5 border-l border-line"/>
-          <button onClick={() => setMode(mode === "clinical" ? "family" : "clinical")} className="rounded-full border border-line px-3 py-2 text-[11px] font-bold text-forest hover:border-terracotta">{mode === "clinical" ? "Clinical mode" : "Family mode"}</button>
+          <button onClick={() => { const next = mode === "clinical" ? "family" : "clinical"; setMode(next); window.location.href = next === "family" ? "/patient-family" : "/clinical"; }} className="rounded-full border border-line px-3 py-2 text-[11px] font-bold text-forest hover:border-terracotta">{mode === "clinical" ? "Clinical mode" : "Family mode"}</button>
         </div>
         <button className="rounded p-2 text-forest lg:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
       </div>
