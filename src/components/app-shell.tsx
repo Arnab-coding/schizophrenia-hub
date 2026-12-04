@@ -2,11 +2,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BookOpen, Brain, HeartHandshake, Menu, Search, X } from "lucide-react";
+import { Brain, Menu, Search, X } from "lucide-react";
 
 const links = [
   { href: "/", label: "Overview" },
   { href: "/clinical", label: "Clinical atlas" },
+  { href: "/medications", label: "Medication guide" },
   { href: "/patient-family", label: "Patient & family" },
   { href: "/learning", label: "Learning room" },
   { href: "/library", label: "Guidelines & library" }
@@ -41,7 +42,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <footer className="border-t border-line bg-forest text-paper">
       <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-12 md:grid-cols-[1.5fr_1fr_1fr] md:px-10">
         <div><div className="font-serif text-xl">Knowledge. Clinical Practice. Recovery.</div><p className="mt-3 max-w-md text-xs leading-6 text-paper/65">A calm, evidence-aware space for learning about schizophrenia, supporting people, and improving clinical conversations.</p></div>
-        <div><div className="eyebrow text-sand">Explore</div><div className="mt-4 flex flex-col gap-2 text-sm text-paper/75"><Link href="/clinical">Clinical atlas</Link><Link href="/patient-family">Patient & family</Link><Link href="/learning">Learning room</Link></div></div>
+        <div><div className="eyebrow text-sand">Explore</div><div className="mt-4 flex flex-col gap-2 text-sm text-paper/75"><Link href="/clinical">Clinical atlas</Link><Link href="/medications">Medication guide</Link><Link href="/patient-family">Patient & family</Link><Link href="/learning">Learning room</Link></div></div>
         <div><div className="eyebrow text-sand">Important note</div><p className="mt-4 text-xs leading-6 text-paper/65">Educational information only. Not a substitute for individual assessment, professional supervision, local guidelines or emergency care.</p></div>
       </div>
       <div className="border-t border-white/10 px-5 py-4 text-center text-[10px] tracking-wide text-paper/45">SCHIZOPHRENIA HUB · AN EDUCATIONAL PROJECT · 2026</div>
